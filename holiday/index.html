@@ -8,22 +8,22 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚢</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rye&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
 <style>
-  /* Southwest palette: terra cotta + turquoise, with sage, deep blue and sunset gold */
+  /* Ocean palette: navy, sea blue, aqua, coral and sun yellow */
   :root {
-    --bg: #f5e6d0;
-    --card: #fffaf2;
-    --ink: #3d2417;
-    --muted: #86634e;
-    --line: #3d2417;
-    --mark: #b8492a;
+    --bg: #dff1f7;
+    --card: #ffffff;
+    --ink: #0f2b46;
+    --muted: #46657d;
+    --line: #0f2b46;
+    --mark: #0f6c95;
     --mark-ink: #ffffff;
-    --win: #e9a53b;
-    --free: #3fb3a8;
-    --turquoise: #1f8a80;
-    --sage: #7c9a5e;
-    --blue: #2f5d8a;
+    --win: #ffc83d;
+    --free: #7fdbd4;
+    --turquoise: #0f7f86;
+    --sage: #d9534a;
+    --blue: #0f2b46;
   }
   * { box-sizing: border-box; }
   body {
@@ -39,23 +39,19 @@
   }
   h1 {
     margin: 2px 0 6px;
-    font-family: "Rye", Georgia, serif;
+    font-family: "Lilita One", system-ui, sans-serif;
     font-weight: 400;
     font-size: clamp(2.4rem, 11vw, 3.6rem);
     letter-spacing: 0.06em;
     line-height: 1;
   }
-  /* little southwest zigzag under the tagline */
+  /* waves under the title */
   .band {
     width: 100%;
     max-width: 560px;
-    height: 10px;
-    margin: 0 0 18px;
-    background:
-      linear-gradient(135deg, var(--mark) 25%, transparent 25%) -10px 0 / 20px 10px repeat-x,
-      linear-gradient(225deg, var(--mark) 25%, transparent 25%) -10px 0 / 20px 10px repeat-x,
-      linear-gradient(315deg, var(--free) 25%, transparent 25%) 0 0 / 20px 10px repeat-x,
-      linear-gradient(45deg, var(--free) 25%, transparent 25%) 0 0 / 20px 10px repeat-x;
+    height: 14px;
+    margin: 4px 0 16px;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='14'><path d='M0 7 Q10 0 20 7 T40 7' fill='none' stroke='%230f6c95' stroke-width='3'/></svg>") 0 0 / 40px 14px repeat-x;
   }
   .eyebrow {
     margin: 0;
@@ -89,14 +85,14 @@
   }
   .letters div {
     text-align: center;
-    font-family: "Rye", Georgia, serif;
+    font-family: "Lilita One", system-ui, sans-serif;
     font-size: clamp(1.3rem, 6vw, 1.9rem);
     padding: 4px 0 6px;
   }
   /* B I N G O alternate colors */
   .letters div:nth-child(1) { color: var(--mark); }
   .letters div:nth-child(2) { color: var(--turquoise); }
-  .letters div:nth-child(3) { color: #c4861c; }
+  .letters div:nth-child(3) { color: #b97f00; }
   .letters div:nth-child(4) { color: var(--sage); }
   .letters div:nth-child(5) { color: var(--blue); }
   .cell {
@@ -205,7 +201,7 @@
 </style>
 </head>
 <body>
-  <p class="eyebrow">2027 Holiday</p>
+  <p class="eyebrow">2027 Holiday Cruise</p>
   <h1>BINGO</h1>
   <div class="band" aria-hidden="true"></div>
 
@@ -222,29 +218,29 @@
   // 24 squares in reading order. A number after the text = times it must happen.
   const SQUARES = [
     "Tim is weirdly possessive of Cole",
-    "My dad emotionally checks out by Day 3",
+    "Dad checks out by Day\u00A03",
     ["Claire has a break\u00ADdown", 2],
     "Mom gets drunk",
     "Claire fact-checks a family member",
-    "Cole gets mad about circum\u00ADstances he created",
+    "Cole gets mad about a mess he made",
     "Claire invents a drink with a bar\u00ADtender",
     "“Dad is napping”",
-    "Tim hates a restaurant because they don’t have mashed potatoes",
+    "Tim rejects a restaurant with no mashed potatoes",
     "Polycule++",
-    "Claire hides from something (like an event)",
-    ["Cole complains that Royal Car. handles ______ better", 4],
+    "Claire hides to skip an event",
+    ["Cole says Royal Caribbean does ______ better", 4],
     ["Mom asks a ridiculous question", 3],
     "Someone gets sick",
     "Claire says “I could make an app for that”",
-    "Cole has to go to the med tent for sunburn",
-    "Claire is accused of hitting on server",
-    "Mom invites us to hang on the balcony; seems frustrated we are there",
+    "Cole’s sunburn sends him to the med center",
+    "Claire is accused of hitting on a server",
+    "Mom invites us to the balcony, then seems annoyed we came",
     "Claire needle\u00ADpoints through a family argument",
-    "Dad makes a Republican Comment ™️",
+    "Dad makes a Republican Comment™",
     "Tim gets way too drunk",
-    "My mom and I get in a fight because I answered a question honestly",
+    "Claire’s honest answer starts a fight with Mom",
     "Claire checks on her toads from the ship",
-    "Cole is surprised that the concierge can’t fulfill a ridiculous request",
+    "Cole is shocked the concierge can’t grant an absurd request",
   ];
   const FREE_TEXT = "FREE: a fight about when or where to eat";
   const STORAGE_KEY = "holiday-bingo-2027";
@@ -424,7 +420,7 @@
   });
 
   function confetti() {
-    const colors = ["#b8492a", "#3fb3a8", "#e9a53b", "#7c9a5e", "#2f5d8a", "#e07a3f"];
+    const colors = ["#0f6c95", "#7fdbd4", "#ffc83d", "#ff6f61", "#0f2b46", "#ffffff"];
     for (let i = 0; i < 80; i++) {
       const c = document.createElement("div");
       c.className = "confetti";
